@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor IT as ИТ-специалист
+    participant UI as Web-интерфейс (SPA)
+    participant API as AssetService (FastAPI)
+    participant DB as PostgreSQL + MinIO
+    participant EXT as Уведомления / 1С
+    IT->>UI: Выбрать актив по Инв. № / QR
+    UI->>API: POST /api/v1/assets/{id}/assign
+    API->>DB: SELECT ... FOR UPDATE (проверка IN_STOCK)
+    DB-->>API: Актив свободен
+    API->>DB: UPDATE status=IN_USE + INSERT AssignmentHistory + PDF в S3
+    DB-->>API: COMMIT + act_doc_url
+    API->>EXT: Проводка МОЛ в 1С + Email/Telegram с PDF
+    EXT-->>API: 200 OK
+    API-->>UI: 200 OK {status: "IN_USE", act_url}
+    UI-->>IT: Карточка актива и печать акта
