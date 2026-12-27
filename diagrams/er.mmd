@@ -1,0 +1,11 @@
+erDiagram
+    Department ||--o{ Employee : contains
+    Employee ||--o{ HardwareAsset : holds
+    Location ||--o{ HardwareAsset : hosts
+    HardwareCategory ||--o{ HardwareAsset : classifies
+    HardwareAsset ||--o{ AssignmentHistory : tracks
+    Employee ||--o{ AssignmentHistory : receives
+    HardwareAsset ||--o{ MaintenanceTicket : repairs
+    InventoryAudit ||--o{ AuditItem : includes
+    HardwareAsset ||--o{ AuditItem : verified_in
+    HardwareAsset ||--o| WriteOffAct : written_off_by
